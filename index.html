@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linith Jothiyani Portfolio</title>
+<meta name="claude:search" content="A personal portfolio for an industrial biotechnologist, styled like bioprocess documentation: a full-width photo on a Dublin bridge, a bioreactor controller readout of key figures, drawings of two research projects (a factorial experiment and a medicinal plant), a dated internship record and a skills table. White paper, near-black ink and verdigris green with a serif display face.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE classy, quiet confidence; a scientist's personal site, not a template
+   IDEA the documents of a GMP bioprocess: controller display, engineering drawing, batch record, specification sheet
+   PICTURE the Dublin photo full-bleed with the name set in its sky; then a drawn 2x2x2 factorial cube with centre point
+   COLOUR white paper, ink #101c1a, verdigris #2f8a78 from the Custom House dome, controller black with green digits
+   TYPE Fraunces display + Inter text; Plex Mono only for instrument digits
+   LAYOUT laptop: photo hero, readout strip, drawing beside thesis text, record and spec sheet full width; phone: name above photo, everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1413);--ink:light-dark(#101c1a,#e8efed);--mut:light-dark(#5b6b67,#9fb1ac);--rule:light-dark(#d9e1de,#22322f);--vg:light-dark(#2f8a78,#5cc3ad);--vg2:light-dark(#e6f2ef,#132522);--panel:#0d1513;--lcd:#7be0c6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:20px}
+p{margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center}
+nav b{font-family:Fraunces,serif;font-weight:600;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mut);padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{position:relative;background:#c9ccce;overflow:hidden}
+.hero img{width:100%;height:min(88svh,820px);min-height:520px;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#eef0f1f2 0%,#eef0f1cc 26%,#eef0f100 52%);pointer-events:none}
+.title{z-index:1;position:absolute;left:max(5vw,16px);top:clamp(28px,6vw,80px);max-width:min(640px,46vw);color:#101c1a}
+.title h1{font-size:clamp(42px,5.6vw,76px)}
+.title .role{font-size:clamp(17px,1.6vw,20px);margin:16px 0 0;max-width:34ch;color:#22302d}
+.cap{position:absolute;right:max(5vw,16px);bottom:18px;font-size:13px;color:#fff;background:#0008;padding:4px 10px;border-radius:999px}
+.ctl{background:var(--panel);color:#e8efed;padding:clamp(22px,3vw,36px) max(5vw,16px)}
+.ctl .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#24332f;border:1px solid #24332f;border-radius:14px;overflow:hidden}
+.rd{background:var(--panel);padding:18px 20px}
+.rd .v{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(28px,3vw,38px);color:var(--lcd);line-height:1.1;white-space:nowrap}
+.rd .v small{font-size:.5em;color:#9fd8c9;margin-left:4px}
+.rd .k{font-size:14px;color:#b5c5c0;margin-top:6px}
+.rd .tag{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lcd);margin-right:8px;box-shadow:0 0 8px var(--lcd)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:start}
+.intro .lede{font-family:Fraunces,serif;font-size:clamp(22px,2.2vw,28px);line-height:1.35;margin:0}
+.intro .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--vg) 50%,transparent);outline-offset:2px}
+.thesis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ttl{font-style:italic;color:var(--mut);margin:12px 0 22px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.proj h3{font-size:clamp(24px,2.4vw,30px);margin-top:6px}
+.proj .ttl{margin:10px 0 14px}
+.kind{display:block;margin-top:22px;font-size:14px;font-weight:600;color:var(--vg)}
+.proj .steps li{grid-template-columns:7em minmax(0,1fr)}
+.found{margin-top:22px;padding:18px 20px;border-left:3px solid var(--vg);background:var(--vg2);border-radius:0 6px 6px 0}
+.found h4{margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600}
+.found ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15.5px}
+.dwg{margin:0;border:1px solid var(--rule);border-radius:4px;background:var(--bg);background-image:linear-gradient(var(--vg2) 1px,transparent 1px),linear-gradient(90deg,var(--vg2) 1px,transparent 1px);background-size:24px 24px;position:relative}
+.dwg svg{width:100%;height:auto;display:block}
+.dwg .tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);font-size:13px;background:var(--bg)}
+.dwg .tb div{padding:8px 12px;border-right:1px solid var(--rule)}
+.dwg .tb div:last-child{border-right:0}
+.dwg .tb b{display:block;font-weight:600;font-size:14px}
+.steps{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.steps li b{font-family:Fraunces,serif;font-weight:600;color:var(--vg)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px;border:1px solid var(--rule);border-radius:4px}
+.flow div{padding:16px 18px;border-right:1px solid var(--rule);position:relative}
+.flow div:last-child{border-right:0}
+.flow div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;border-top:1.5px solid var(--vg);border-right:1.5px solid var(--vg);transform:translateY(-50%) rotate(45deg);background:var(--bg);z-index:1}
+.flow small{display:block;color:var(--vg);font-weight:600;font-size:13px}
+.flow span{font-size:15px}
+.rec{background:var(--vg2)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:34px}
+.head p{color:var(--mut);max-width:50ch;margin:0}
+.entry{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:28px 0;border-top:1px solid color-mix(in srgb,var(--vg) 35%,transparent)}
+.entry .when{font-family:Fraunces,serif;font-size:clamp(26px,2.6vw,34px);line-height:1.1;color:var(--vg);white-space:nowrap}
+.entry .where{color:var(--mut);font-size:15px;margin-top:6px}
+.entry ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+.scroll{overflow-x:auto}
+table.spec{width:100%;border-collapse:collapse;font-size:15.5px}
+.spec caption{caption-side:top;text-align:left;color:var(--mut);font-size:14px;padding-bottom:10px}
+.spec th{text-align:left;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding:10px 14px 10px 0}
+.spec td{border-bottom:1px solid var(--rule);padding:14px 14px 14px 0;vertical-align:top}
+.spec td:first-child{font-family:Fraunces,serif;font-weight:600;font-size:18px;white-space:nowrap}
+.spec td:last-child{color:var(--mut)}
+.pass{display:inline-block;font-size:13px;font-weight:600;color:var(--vg);border:1.5px solid var(--vg);border-radius:4px;padding:1px 8px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.edu{border-top:2px solid var(--ink);padding-top:16px;margin-bottom:26px}
+.edu .yr{color:var(--vg);font-weight:600;font-size:14px}
+.edu p{color:var(--mut);margin:8px 0 0;font-size:15.5px}
+.life{list-style:none;padding:0;margin:0}
+.life li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.life b{font-family:Fraunces,serif;font-weight:600;font-size:19px;display:block}
+.life span{color:var(--mut);font-size:15.5px}
+footer{background:var(--panel);color:#e8efed}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
+footer h2{font-size:clamp(34px,4.4vw,56px)}
+footer p{color:#b5c5c0;max-width:46ch;margin-top:16px}
+.ct a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:16px 0;border-bottom:1px solid #2a3a36;text-decoration:none;font-size:17px}
+.ct a:hover span,.ct a:focus-visible span{color:var(--lcd)}
+.ct small{color:#8fa39e;font-size:14px}
+.fine{color:#8fa39e;font-size:13px;margin-top:40px}
+@media(max-width:1100px){.ctl .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ctl .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.rd{padding:14px}}
+@media(max-width:900px){.projects,.intro,.thesis,.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div{border-bottom:1px solid var(--rule)}.flow div::after{display:none}}
+.cap{z-index:1}
+@media(max-width:700px){.hero{background:var(--bg)}.hero::after{display:none}.title{position:static;max-width:none;color:var(--ink);padding:28px 16px 22px}.title .role{color:var(--mut)}.hero img{height:auto;min-height:0;aspect-ratio:4/3;object-position:50% 70%}.entry{grid-template-columns:minmax(0,1fr);gap:6px}footer .wrap{grid-template-columns:minmax(0,1fr)}nav a.o{display:none}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}.spec thead{display:none}.spec tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}.spec td{border:0;padding:3px 0}.spec td:first-child{white-space:normal}.dwg .tb{grid-template-columns:minmax(0,1fr)}.dwg .tb div{border-right:0;border-bottom:1px solid var(--rule)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blink{animation:none!important}}
+.blink{animation:bl 2.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Linith Jothiyani</b><a class="o" href="#research">Research</a><a href="#record">Experience</a><a class="o" href="#spec">Skills</a><a class="o" href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+ <div class="title">
+  <h1>Linith Jothiyani Mohan Raj</h1>
+  <p class="role">Industrial biotechnology graduate focused on fermentation, bioprocessing and the quality systems around them.</p>
+ </div>
+ <img src="dublin.jpg" alt="Linith standing on a bridge over the River Liffey in Dublin, with the Custom House dome behind">
+ <span class="cap">Dublin, on the Liffey</span>
+</header>
+
+<section class="ctl" aria-label="Key figures">
+ <div class="wrap" id="readout"></div>
+</section>
+
+<section class="band">
+ <div class="wrap intro">
+  <p class="lede">I like the point where biology becomes a process: getting a culture to behave in a vessel, measuring what it does, and writing it down so the next person can repeat it.</p>
+  <div>
+   <p>I graduated in 2026 with an MEngSc in Industrial Biotechnology and Bio-manufacturing from University College Cork. Before that I did a First Class BSc in Biotechnology and Biochemistry in Bengaluru, along with internships in pharmaceutical regulatory affairs, plant research, genomics and water-treatment R&amp;D.</p>
+   <p>I'm now looking for bioprocess, manufacturing, QC and laboratory roles anywhere in Ireland.</p>
+   <div class="cta"><a class="btn fill" href="https://www.linkedin.com/in/linithjothiyani">View LinkedIn</a><a class="btn" href="#contact">Contact me</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="research" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>Research</h2><p>Two projects, one in each degree: from plant extracts at the bench to fermentation in a bioreactor.</p></div>
+  <div class="projects">
+   <article class="proj">
+    <figure class="dwg" aria-label="Engineering-style drawing of a two-level full factorial design for temperature, pH and agitation, with a centre point">
+     <svg viewBox="0 0 440 380" id="cube"></svg>
+     <div class="tb"><div><b>Design</b>2³ full factorial</div><div><b>Factors</b>Temp · pH · agitation</div><div><b>Plus</b>1 centre point</div></div>
+    </figure>
+    <span class="kind">MEngSc thesis · SUSFERM Centre, UCC · 2026</span>
+    <h3>Turning a dairy by-product into protein</h3>
+    <p class="ttl">Process Scale-up for Mycoprotein Production: Utilising Aspergillus oryzae and Whey Permeate Substrate</p>
+    <p>Whey permeate is what's left after cheese and whey protein are made. I used it as the feed for the fungus <i>Aspergillus oryzae</i>, to grow food-grade mycoprotein.</p>
+    <ul class="steps">
+     <li><b>Scale-up</b><span>Took the lab's shake-flask process to a 5 L Applikon stirred-tank bioreactor (2.5 L working volume, 1.0 vvm), including calibrating the pH and dissolved-oxygen probes.</span></li>
+     <li><b>Cultures</b><span>Ran 500 mL fermentations, including <i>Kluyveromyces marxianus</i>, following growth by OD600 and dry cell weight.</span></li>
+     <li><b>Design</b><span>A 2³ full factorial with a centre point: 27 or 33 °C, pH 4 or 6, 250 or 450 rpm. Analysed in R with coded linear models and ANOVA.</span></li>
+     <li><b>Assays</b><span>Crude protein by Kjeldahl and total carbohydrate by the phenol–sulphuric assay.</span></li>
+    </ul>
+    <div class="found">
+     <h4>What I found</h4>
+     <ul>
+      <li><b>Agitation mattered most.</b> The 450 rpm runs gave the most biomass, and dissolved-oxygen data showed the process was oxygen-limited.</li>
+      <li><b>Temperature came second:</b> 33 °C tended to beat 27 °C in matched runs.</li>
+      <li><b>pH changed the harvest, not the yield.</b> At pH 4 the fungus formed cohesive mats that filtered easily; at pH 6 it grew dispersed and was hard to separate.</li>
+      <li><b>Under 20% of the sugar was used in 24 h,</b> so the substrate was under-used. I recommended fed-batch feeding, DO-cascade control and a lactose-specific assay as next steps.</li>
+     </ul>
+    </div>
+   </article>
+   <article class="proj">
+    <figure class="dwg" aria-label="Botanical drawing of Phyllanthus niruri with small fruits under its leaflets, beside a culture plate and three tubes of plant extract">
+     <svg viewBox="0 0 440 380" id="plant"></svg>
+     <div class="tb"><div><b>Plant</b><i>Phyllanthus niruri</i></div><div><b>Methods</b>Extraction · screening · assay</div><div><b>Presented</b>Biograd Conclave 2024</div></div>
+    </figure>
+    <span class="kind">BSc final-year project · Kristu Jayanti · 2024</span>
+    <h3>What's inside a medicinal plant</h3>
+    <p class="ttl">Physiology, Qualitative Phytochemical Screening and Anti-bacterial Assay of Phyllanthus niruri</p>
+    <p><i>Phyllanthus niruri</i> is a small herb used in traditional medicine, known for the fruits that grow under its leaves. I studied the plant and tested what its extracts contain and whether they act against bacteria.</p>
+    <ul class="steps">
+     <li><b>Extraction</b><span>Extracted plant pigments and secondary metabolites by solvent extraction.</span></li>
+     <li><b>Screening</b><span>Ran qualitative phytochemical tests on the extracts to find which compound classes were present.</span></li>
+     <li><b>Assay</b><span>Tested the extracts for anti-bacterial activity.</span></li>
+     <li><b>Presented</b><span>At Biograd Conclave 2024, the Department of Life Sciences' student research symposium, Kristu Jayanti College.</span></li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band rec" id="record">
+ <div class="wrap">
+  <div class="head"><h2>Experience</h2><p>Four internships in Bengaluru, India, each in a different part of the life-science industry.</p></div>
+  <div id="entries"></div>
+ </div>
+</section>
+
+<section class="band" id="spec">
+ <div class="wrap">
+  <div class="head"><h2>Skills</h2><p>Methods I've used hands-on, and where I used them.</p></div>
+  <div class="scroll">
+   <table class="spec">
+    <thead><tr><th>Area</th><th>Methods</th><th>Where</th></tr></thead>
+    <tbody id="specrows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band rec" id="education">
+ <div class="wrap two">
+  <div>
+   <div class="head" style="margin-bottom:22px"><h2>Education</h2></div>
+   <div class="edu"><span class="yr">2025–2026</span><h3>MEngSc, Industrial Biotechnology &amp; Bio-manufacturing</h3><p>University College Cork. Modules include Operation of Bioprocesses, Bioprocess Design Studio, Industrial Bioprocessing Systems, Microbial Physiology in Bioreactors, Experimental Design, Manufacturing Excellence in Bioprocessing Industries and Sustainable Biochemical Engineering.</p></div>
+   <div class="edu"><span class="yr">2021–2024</span><h3>BSc, Biotechnology &amp; Biochemistry, First Class</h3><p>Kristu Jayanti University, Bengaluru. Biochemical assays, microbial isolation and identification, plant tissue culture and synthetic seeds. Final project on phytochemical screening of <i>Phyllanthus niruri</i>.</p></div>
+  </div>
+  <div>
+   <div class="head" style="margin-bottom:22px"><h2>Outside the lab</h2></div>
+   <ul class="life">
+    <li><b>Silver medal, boxing</b><span>All-Ireland IATBA Intervarsity Championship 2026, representing UCC</span></li>
+    <li><b>UCC Cricket Club</b><span>Health &amp; Safety Officer and player, 2025–2026</span></li>
+    <li><b>Centre for Environment and Sustainability</b><span>Student Secretary, Kristu Jayanti, 2022–2024</span></li>
+    <li><b>National Service Scheme</b><span>Volunteer</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Open to roles across all of Ireland</h2>
+   <p>Bioprocess, manufacturing, QC or lab work, wherever the right role is. I'm available now and happy to talk.</p>
+  </div>
+  <div class="ct">
+   <a href="https://www.linkedin.com/in/linithjothiyani"><small>LinkedIn</small><span>linkedin.com/in/linithjothiyani</span></a>
+   <a href="mailto:jothiyanilinith@gmail.com"><small>Email</small><span>jothiyanilinith@gmail.com</span></a>
+   <a href="#top" onclick="scrollTo(0,0);return false"><small>Based in</small><span>Cork, Ireland</span></a>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+ const rd=[
+  ['MEngSc','','Industrial Biotechnology, University College Cork, 2026'],
+  ['1st','class','BSc Biotechnology and Biochemistry'],
+  ['4','','Internships across pharma, genomics, research and R&D'],
+  ['100+','','Microbial isolates identified by PCR and BLAST'],
+  ['cGMP','','Regulatory documentation at a pharmaceutical site'],
+  ['R','','Design of Experiments, linear models and ANOVA']
+ ];
+ document.getElementById('readout').innerHTML=rd.map((r,i)=>`<div class="rd"><div class="v">${r[0]}<small>${r[1]}</small></div><div class="k"><span class="tag${i===0?' blink':''}"></span>${r[2]}</div></div>`).join('');
+
+ const ent=[
+  ['2025','R&D Intern','Water Science, water-treatment products','Jan to May 2025',[
+   'Developed and tested aroma shower filters, chlorine-reduction media, descalers, and Katalox and graded-sand filter beds for high-sediment regions.',
+   'Wrote SOPs for production, water-quality and product-quality testing, which the team adopted.',
+   'Tested water and product samples microbially and chemically, and investigated out-of-trend results.',
+   'Compared domestic and international vendors on cost and quality for new products.']],
+  ['2024','Molecular Biology Intern','Biokart Genomics Lab','Jul to Sep 2024',[
+   'Extracted DNA and RNA from soil, plant, animal tissue and nematode samples.',
+   'Identified 100+ microbial isolates by PCR, gel electrophoresis and NCBI BLAST for NGS and Sanger workflows.']],
+  ['2024','Research Intern','Indian Institute of Science (IISc)','May to Jul 2024',[
+   'Treated selected seeds with plasma discharge and grew them alongside untreated controls.',
+   'Compared the two groups with biochemical tests and physical growth measurements.']],
+  ['2023','Regulatory Affairs Intern','Apotex Research','Jun to Jul 2023',[
+   'Compiled and reviewed supporting documents for two Drug Master Files and three eCTD submissions.',
+   'Worked to SOPs in a cGMP pharmaceutical setting.']]
+ ];
+ document.getElementById('entries').innerHTML=ent.map(e=>`<article class="entry"><div><div class="when">${e[0]}</div><div class="where">${e[3]}</div></div><div><h3>${e[1]}</h3><div class="where" style="margin-top:4px">${e[2]}</div><ul>${e[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+
+ const sp=[
+  ['Bioprocessing','Stirred-tank operation, pH and DO probe calibration, sterilisation and autoclaving, inoculum and media prep, OD600, dry cell weight','UCC thesis'],
+  ['Microbiology','Aseptic technique, microbial isolation and identification, microbial testing of water and products','Water Science, Biokart, BSc'],
+  ['Molecular biology','DNA and RNA extraction, PCR, gel electrophoresis, NCBI BLAST','Biokart Genomics'],
+  ['Analytical chemistry','Kjeldahl, phenol–sulphuric assay, protein, lipid and carbohydrate assays, enzyme assays, titrations','UCC thesis, BSc'],
+  ['Plant science','Solvent extraction, qualitative phytochemical screening, anti-bacterial assay, plant tissue culture','BSc project, IISc'],
+  ['Quality and documentation','cGMP, Good Documentation Practice, SOP writing, technical reports, out-of-trend investigations, ALCOA+','Apotex, Water Science'],
+  ['Data','Design of Experiments, linear models, ANOVA and response surfaces in R and RStudio, Excel','UCC thesis']
+ ];
+ document.getElementById('specrows').innerHTML=sp.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td></tr>`).join('');
+
+ const svg=document.getElementById('cube');
+ const o=[140,280],a=170,d=[80,-70],h=-160;
+ const P=(x,y,z)=>[o[0]+x*a+z*d[0],o[1]+y*h+z*d[1]];
+ const pts=[];for(let x=0;x<2;x++)for(let y=0;y<2;y++)for(let z=0;z<2;z++)pts.push([x,y,z]);
+ const edges=[];pts.forEach(p=>pts.forEach(q=>{if(p<q&&Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2])===1)edges.push([p,q])}));
+ const hidden=p=>p[0]===0&&p[1]===0&&p[2]===1;
+ let s='';
+ edges.forEach(([p,q])=>{const A=P(...p),B=P(...q);const dash=hidden(p)||hidden(q);s+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--ink)" stroke-width="1.6" ${dash?'stroke-dasharray="5 5" opacity=".5"':''}/>`});
+ pts.forEach(p=>{const A=P(...p);s+=`<circle cx="${A[0]}" cy="${A[1]}" r="7" fill="var(--bg)" stroke="var(--vg)" stroke-width="2.5"/>`});
+ const c=P(.5,.5,.5);
+ s+=`<line x1="${P(.5,.5,0)[0]}" y1="${P(.5,.5,0)[1]}" x2="${c[0]}" y2="${c[1]}" stroke="var(--vg)" stroke-width="1" stroke-dasharray="3 4"/>`;
+ s+=`<circle cx="${c[0]}" cy="${c[1]}" r="10" fill="var(--vg)"/><circle cx="${c[0]}" cy="${c[1]}" r="17" fill="none" stroke="var(--vg)" stroke-width="1.5"/>`;
+ const T=(x,y,t,anc='start')=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">${t}</text>`;
+ const A0=P(0,0,0),A1=P(1,0,0),Y1=P(0,1,0),Z1=P(1,0,1);
+ s+=`<path d="M${A0[0]} ${A0[1]+26}H${A1[0]}" stroke="var(--mut)" stroke-width="1" marker-end="url(#ar)"/>`;
+ s+=T((A0[0]+A1[0])/2,A0[1]+50,'Temperature','middle');
+ s+=`<path d="M${A0[0]-26} ${A0[1]}V${Y1[1]}" stroke="var(--mut)" stroke-width="1" marker-end="url(#ar)"/>`;
+ s+=T(A0[0]-36,(A0[1]+Y1[1])/2,'pH','end');
+ s+=`<path d="M${A1[0]+22} ${A1[1]+6}L${Z1[0]+22} ${Z1[1]+6}" stroke="var(--mut)" stroke-width="1" marker-end="url(#ar)"/>`;
+ s+=T(436,Z1[1]+62,'Agitation','end');
+ s+=T(c[0]+26,c[1]+5,'Centre point');
+ s+=`<text x="${P(0,1,1)[0]}" y="${P(0,1,1)[1]-18}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">8 corner runs</text>`;
+ svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="var(--mut)" stroke-width="1.5"/></marker></defs>`+s;
+ const pl=document.getElementById('plant');
+ const B=t=>{const u=1-t;return[u*u*110+2*t*u*60+t*t*190,u*u*360+2*t*u*200+t*t*40]};
+ let q=`<path d="M110 360 Q60 200 190 40" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
+ for(let i=0;i<5;i++){const t=.15+i*.18,b=B(t),side=i%2?-1:1,ang=(side>0?-25:-155)*Math.PI/180,L=120-i*12,d=[Math.cos(ang),Math.sin(ang)],n=[-d[1],d[0]],na=Math.atan2(n[1],n[0])*180/Math.PI;const e=[b[0]+d[0]*L,b[1]+d[1]*L];
+  q+=`<line x1="${b[0]}" y1="${b[1]}" x2="${e[0]}" y2="${e[1]}" stroke="var(--ink)" stroke-width="1.4"/>`;
+  for(let k=1;k<=7;k++){const s=k/8,p=[b[0]+d[0]*L*s,b[1]+d[1]*L*s],sz=1-.04*k;
+   [1,-1].forEach(sg=>{const c=[p[0]+n[0]*10*sg,p[1]+n[1]*10*sg];q+=`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(9*sz).toFixed(1)}" ry="${(4.6*sz).toFixed(1)}" transform="rotate(${na.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})" fill="var(--vg2)" stroke="var(--vg)" stroke-width="1.3"/>`});
+   if(k%2)q+=`<circle cx="${p[0].toFixed(1)}" cy="${(p[1]+6).toFixed(1)}" r="2.8" fill="var(--vg)"/>`}}
+ q+=`<g fill="none" stroke="var(--ink)" stroke-width="1.6"><ellipse cx="372" cy="82" rx="46" ry="40"/><ellipse cx="372" cy="82" rx="40" ry="34" stroke-width="1" opacity=".6"/></g>`;
+ let sd=11;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+ for(let i=0;i<40;i++){const a=R()*6.283,r=Math.sqrt(R())*32;q+=`<circle cx="${(372+Math.cos(a)*r).toFixed(1)}" cy="${(82+Math.sin(a)*r*.85).toFixed(1)}" r="1.6" fill="var(--mut)" opacity=".7"/>`}
+ const tint=['#5d9b5a','#c9a23a','#b9c98f'];
+ tint.forEach((c,i)=>{const x=322+i*34;q+=`<path d="M${x} 170 V280 a11 11 0 0 0 22 0 V170" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x+1.5} 225 V280 a9.5 9.5 0 0 0 19 0 V225 Z" fill="${c}" opacity=".85"/><line x1="${x-4}" y1="170" x2="${x+26}" y2="170" stroke="var(--ink)" stroke-width="1.6"/>`});
+ q+=`<line x1="306" y1="300" x2="424" y2="300" stroke="var(--mut)" stroke-width="1.6"/>`;
+ const L2=(x,y,t,a='middle',w=600,sz=14,f='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Inter,sans-serif" font-size="${sz}" font-weight="${w}" fill="${f}" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">${t}</text>`;
+ q+=L2(372,146,'Anti-bacterial assay');
+ q+=L2(366,322,'Extracts, screened');
+ q+=`<text x="24" y="36" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="20" fill="var(--ink)">Phyllanthus niruri</text>`;
+ q+=L2(24,58,'fruits sit under the leaflets','start',400,13,'var(--mut)');
+ pl.innerHTML=q;
+}
+</script>
+</body>
+</html>
